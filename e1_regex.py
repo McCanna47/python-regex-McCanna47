@@ -3,33 +3,33 @@ import re
 # Part 1: Extract Email Addresses
 def extract_emails(text):
     # Use re.findall() to find all email addresses and return them as a list.
-    # An email consists of these parts: username, @ symbol, domain name, top-level domain (TLD) (e.x. user@domain.tld)
-    # Email rules:
-      # 1. Username consists of alphanumeric characters, ., _, %, +, and -
-      # 2. Usernames cannot start or end with a special character (. _ % + -)
-      # 3. Domain name consists of alphanumeric characters, ., and -
-      # 4. Domain name cannot start or end with a special character (. -)
-      # 5. TLD consists of lowercase alphabetic characters and has a length of 2 or more
-      # 6. The @ symbol separates the username and the domain name
-      # 7. The . separates the domain name and the top-level domain (TLD)
-      # 8. The regular expression should match the entire email address
-    pass
+    email_pattern = r'\b[a-zA-Z0-9]+(?:[._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-zA-Z]{2,}\b'
+    return re.findall(email_pattern, text)
 
 # Part 2: Validate Phone Numbers
 def validate_phone_numbers(phone_numbers):
     # Use re.match() to check if each phone number is valid and return a list of valid phone numbers.
-    pass
+    phone_pattern = r'^(?:\d{10}|\(?\d{3}\)?[\s\-]*\d{3}[\s\-]*\d{4})$'
+    valid_numbers = [number for number in phone_numbers if re.match(phone_pattern, number)]
+    return valid_numbers
 
 # Part 3: Find Dates
 def find_dates(text):
     # Use re.finditer() to find all date occurrences and return them as a list.
-    pass
+    date_pattern = r'\d{2}/\d{2}/\d{4}'
+    return list(re.finditer(date_pattern, text))
 
 # Part 4: Replace Names
 def format_phone_numbers(text):
     # TODO: Write a regex pattern to find phone numbers and replace them with format (xxx) xxx-xxxx
     # Use re.sub() to perform the substitution and return the modified text.
-    pass
+    def format_match(match):
+        digits = re.sub(r'\D', '', match.group())
+        if len(digits) == 10:
+            return f"({digits[:3]}) {digits[3:6]}-{digits[6:]}"
+        return match.group()
+    phone_pattern = r'\b\d{10}\b|\(?\d{3}\)?[\s\-]*\d{3}[\s\-]*\d{4}'
+    return re.sub(phone_pattern, format_match, text)
 
 # Testing your functions
 if __name__ == "__main__":
